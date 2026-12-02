@@ -1,0 +1,35 @@
+{
+  "episode": "e00",
+  "fps": 60,
+  "duration": 12,
+  "lines": [
+    {
+      "index": 0,
+      "text": "Your phone screen has no moving buttons at all.",
+      "s": 0,
+      "e": 2.8,
+      "words": []
+    },
+    {
+      "index": 1,
+      "text": "Beneath the glass sits an invisible grid of tiny capacitors.",
+      "s": 2.8,
+      "e": 6,
+      "words": []
+    },
+    {
+      "index": 2,
+      "text": "Because your finger conducts electricity, touching the glass changes the local electrostatic field.",
+      "s": 6,
+      "e": 9.2,
+      "words": []
+    },
+    {
+      "index": 3,
+      "text": "The controller measures that exact drop in capacitance sixty times a second.",
+      "s": 9.2,
+      "e": 12,
+      "words": []
+    }
+  ]
+}

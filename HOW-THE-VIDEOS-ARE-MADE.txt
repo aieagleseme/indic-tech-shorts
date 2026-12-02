@@ -1,0 +1,26 @@
+HOW TO BUILD AN EPISODE IN tech-shorts (Part A)
+
+1. Voice & Timing:
+   Run: VOICE=<voice> node scripts/make-voice.mjs <eNN>
+   This generates public/audio/<eNN>-voice.mp3 and src/timing/<eNN>.json with exact per-line timestamps.
+
+2. Background Audio Mix:
+   Add a seed entry for <eNN> in scripts/make-audio.mjs inside MOODS, then run:
+   node scripts/make-audio.mjs <eNN>
+
+3. Episode Component (src/ep/<eNN>.tsx):
+   - Model it on src/ep/e00.tsx using <BoxWorldStage episode="<eNN>" title={meta.title} lang={meta.lang} lines={timing.lines} {...props} renderScene={(sceneIdx, progress, frame) => ...} />.
+   - Render a distinct, bold SVG diagram/illustration (viewBox="0 0 860 860") for each sceneIdx matching that line's concept (gears, coils, coins, waves, arrows, labels).
+   - Keep all artwork inside the 860x860 viewBox (strictly above y~1380).
+   - Ensure main visual elements are visible immediately from progress=0 (t=0.05) and animate smoothly with progress.
+   - Use short English/number diagram labels or Noto-safe native labels; never leave any scene blank.
+
+4. Register Episode in src/ep/index.ts:
+   Import the new component, its scripts entry, and src/timing/<eNN>.json, and add it to EPISODES with:
+   compId: `<eNN>-${scripts.<eNN>.slug}`,
+   durationInFrames: Math.max(60, Math.ceil(timing.duration * 60)).
+
+5. Typecheck & Contact Sheet:
+   Run: npx tsc --noEmit
+   Run: node scripts/sheet.mjs <eNN> 36
+   Inspect out/review/<eNN>.jpg if needed, fix any issue, and finish with: DONE <eNN>.
